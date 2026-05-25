@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VetTech Resume Builder — Professional Resumes for Veterinary Technicians</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1f14;font-family:'DM Sans',sans-serif}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#1a3326}
+::-webkit-scrollbar-thumb{background:#52B788;border-radius:3px}
+input,textarea,button{font-family:'DM Sans',sans-serif}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState, useRef} = React;
+const A="#2D6A4F",A2="#52B788",GOLD="#B7892A",DARK="#1A2E22";
+
+const SKILLS=["Venipuncture & IV Catheter Placement","Anesthesia Monitoring","Surgical Assistance & Sterile Technique","Radiography & Dental Radiography","Patient Triage & Assessment","Medication Administration (oral, IM, SQ, IV)","Laboratory Diagnostics (CBC, Chemistry, UA)","Dental Prophylaxis","Electronic Medical Records (EMR/EHR)","Client Education & Communication","Emergency & Critical Care","Wound Care & Bandaging","Animal Restraint (canine, feline, exotic)","Fluid Therapy Management","Point-of-Care Ultrasound Assistance","Inventory & Pharmacy Management","Fear-Free Handling Techniques","Multi-species Experience","OSHA & Infection Control Compliance","Team Leadership & Mentoring","Neonatal & Pediatric Patient Care","Rehabilitation Therapy Assistance","Nutritional Counseling","Behavior Assessment & Modification"];
+const CERTS=["Registered Veterinary Technician (RVT)","Licensed Veterinary Technician (LVT)","Certified Veterinary Technician (CVT)","Veterinary Technician Specialist (VTS)","Fear Free Certified Professional","RECOVER CPR Certified","Low Stress Handling Certified","Exotic Animal Handling Certified","Veterinary Dentistry Certification","OSHA 10/30 Certified","Controlled Substance DEA Compliance","Zoetis / Hill's Nutritional Certification"];
+const TMPLS=[{id:"emerald",label:"Emerald Pro",accent:"#2D6A4F",accent2:"#52B788",bg:"#fff",hbg:"#2D6A4F"},{id:"slate",label:"Slate Modern",accent:"#1E3A5F",accent2:"#4A90C4",bg:"#fff",hbg:"#1E3A5F"},{id:"warm",label:"Warm Minimal",accent:"#7C4A2D",accent2:"#C4844A",bg:"#FFFDF9",hbg:"#7C4A2D"},{id:"midnight",label:"Midnight Edge",accent:"#3B2F6E",accent2:"#8B7FD4",bg:"#fff",hbg:"#3B2F6E"}];
+const blank=()=>({name:"",title:"Veterinary Technician",phone:"",email:"",location:"",linkedin:"",summary:"",skills:[],certifications:[],experience:[{id:1,role:"",clinic:"",location:"",start:"",end:"",bullets:[""]}],education:[{id:1,degree:"",school:"",year:"",honors:""}],csk:"",cce:""});
+
+// ── Web Speech API hook ───────────────────────────────────────────────────────
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+// Held open so browser sees mic as already authorized on subsequent clicks
+let _micStream = null;
+
+function startRec(onResult, setListening) {
+  const rec = new SpeechRec();
+  rec.continuous = true;
+  rec.interimResults = false;
+  rec.lang = "en-US";
+  rec.onresult = e => {
+    const transcript = Array.from(e.results).map(r => r[0].transcript).join(" ").trim();
+    if (transcript) onResult(transcript);
+  };
+  rec.onerror = () => setListening(false);
+  rec.onend   = () => setListening(false);
+  rec.start();
+  setListening(true);
+  return rec;
+}
+
+function useSpeech(onResult) {
+  const [listening, setListening] = useState(false);
+  const recRef = useRef(null);
+  const onResultRef = useRef(onResult);
+  onResultRef.current = onResult;
+
+  const toggle = () => {
+    if (!SpeechRec) { alert("Speech recognition is only supported in Chrome and Edge. Please use one of those browsers to use voice input."); return; }
+    if (listening) {
+      recRef.current && recRef.current.stop();
+      setListening(false);
+      return;
+    }
+    if (_micStream) {
+      // Permission already granted — start immediately, no popup
+      recRef.current = startRec(t => onResultRef.current(t), setListening);
+    } else {
+      // First time — getUserMedia grants permission; hold stream open to suppress future popups
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        _micStream = stream;
+        recRef.current = startRec(t => onResultRef.current(t), setListening);
+      }).catch(() => alert("Microphone access was denied."));
+    }
+  };
+
+  return { listening, toggle };
+}
+
+function MicBtn({ onResult }) {
+  const { listening, toggle } = useSpeech(onResult);
+  return (
+    <button onClick={toggle} title={listening ? "Stop recording" : "Click to speak"}
+      style={{
+        position:"absolute", right:8, top:"50%", transform:"translateY(-50%)",
+        background: listening ? "#e53e3e" : A,
+        border:"none", borderRadius:"50%", width:28, height:28,
+        display:"flex", alignItems:"center", justifyContent:"center",
+        cursor:"pointer", flexShrink:0, transition:"background .2s",
+        boxShadow: listening ? "0 0 0 4px rgba(229,62,62,.3)" : "none",
+      }}>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white">
+        {listening
+          ? <rect x="6" y="6" width="12" height="12" rx="2"/>
+          : <><path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z"/><path d="M19 10a7 7 0 0 1-14 0" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round"/><line x1="12" y1="17" x2="12" y2="21" stroke="white" strokeWidth="2" strokeLinecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="white" strokeWidth="2" strokeLinecap="round"/></>
+        }
+      </svg>
+    </button>
+  );
+}
+
+function Inp({label,value,onChange,placeholder,type="text",sm}){
+  const [f,sf]=useState(false);
+  return <div style={{marginBottom:sm?8:14}}>
+    {label&&<label style={{display:"block",fontSize:11,fontWeight:600,color:"#556",marginBottom:4,textTransform:"uppercase",letterSpacing:"0.08em"}}>{label}</label>}
+    <div style={{position:"relative"}}>
+      <input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}
+        onFocus={()=>sf(true)} onBlur={()=>sf(false)}
+        style={{width:"100%",padding:"8px 40px 8px 12px",borderRadius:8,border:`1.5px solid ${f?A2:"#D0E8DA"}`,fontSize:13,color:DARK,background:"#FAFFF9",outline:"none",transition:"border .2s"}}/>
+      <MicBtn onResult={t=>onChange(value ? value+" "+t : t)}/>
+    </div>
+  </div>;
+}
+function Txta({label,value,onChange,placeholder,rows=3}){
+  const [f,sf]=useState(false);
+  return <div style={{marginBottom:14}}>
+    {label&&<label style={{display:"block",fontSize:11,fontWeight:600,color:"#556",marginBottom:4,textTransform:"uppercase",letterSpacing:"0.08em"}}>{label}</label>}
+    <div style={{position:"relative"}}>
+      <textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={rows}
+        onFocus={()=>sf(true)} onBlur={()=>sf(false)}
+        style={{width:"100%",padding:"8px 40px 8px 12px",borderRadius:8,border:`1.5px solid ${f?A2:"#D0E8DA"}`,fontSize:13,color:DARK,background:"#FAFFF9",outline:"none",resize:"vertical",transition:"border .2s"}}/>
+      <MicBtn onResult={t=>onChange(value ? value+" "+t : t)}/>
+    </div>
+  </div>;
+}
+function SH({t}){return <div style={{fontFamily:"'Playfair Display',serif",fontSize:13,fontWeight:700,color:A,textTransform:"uppercase",letterSpacing:"0.12em",borderBottom:`2px solid ${A2}44`,paddingBottom:4,marginBottom:14}}>{t}</div>;}
+function Tip({title,children}){return <div style={{background:A+"12",border:`1px solid ${A2}44`,borderRadius:8,padding:"10px 14px",marginBottom:14}}><div style={{color:A2,fontSize:11,fontWeight:700,marginBottom:4}}>💡 {title}</div><div style={{color:"#cce8d8",fontSize:12,lineHeight:1.6}}>{children}</div></div>;}
+
+function Preview({data,tmpl}){
+  const t=TMPLS.find(x=>x.id===tmpl)||TMPLS[0];
+  const sh={fontFamily:"'Playfair Display',serif",fontSize:11,fontWeight:700,color:t.accent,textTransform:"uppercase",letterSpacing:"0.14em",borderBottom:`2px solid ${t.accent2}55`,paddingBottom:4,marginBottom:10,marginTop:18};
+  return <div id="resume-out" style={{background:t.bg,fontFamily:"'DM Sans',sans-serif",color:"#222",maxWidth:700,margin:"0 auto",boxShadow:"0 4px 32px rgba(0,0,0,.15)",borderRadius:4,overflow:"hidden",fontSize:13}}>
+    <div style={{background:t.hbg,color:"#fff",padding:"32px 40px 24px"}}>
+      <div style={{fontFamily:"'Playfair Display',serif",fontSize:30,fontWeight:700,letterSpacing:"-0.02em"}}>{data.name||"Your Full Name"}</div>
+      <div style={{fontSize:12,opacity:.85,marginTop:4,letterSpacing:"0.1em",textTransform:"uppercase"}}>{data.title}</div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:"6px 20px",marginTop:14,fontSize:11,opacity:.9}}>
+        {data.phone&&<span>📞 {data.phone}</span>}
+        {data.email&&<span>✉ {data.email}</span>}
+        {data.location&&<span>📍 {data.location}</span>}
+        {data.linkedin&&<span>🔗 {data.linkedin}</span>}
+      </div>
+    </div>
+    <div style={{padding:"28px 40px"}}>
+      {data.summary&&<><div style={{...sh,marginTop:0}}>Professional Summary</div><p style={{fontSize:12.5,lineHeight:1.75,color:"#333",marginBottom:18}}>{data.summary}</p></>}
+      {data.certifications.length>0&&<><div style={sh}>Certifications &amp; Credentials</div><div style={{marginBottom:14}}>{data.certifications.map((c,i)=><span key={i} style={{display:"inline-block",background:GOLD+"14",border:`1px solid ${GOLD}44`,color:GOLD,borderRadius:4,padding:"3px 10px",fontSize:11,margin:"2px 3px",fontWeight:600}}>{c}</span>)}</div></>}
+      {data.skills.length>0&&<><div style={sh}>Clinical Skills</div><div style={{marginBottom:14}}>{data.skills.map((sk,i)=><span key={i} style={{display:"inline-block",background:t.accent+"14",border:`1px solid ${t.accent}33`,color:t.accent,borderRadius:20,padding:"2px 10px",fontSize:11,margin:"2px 3px",fontWeight:500}}>{sk}</span>)}</div></>}
+      {data.experience.some(e=>e.role||e.clinic)&&<div>
+        <div style={sh}>Professional Experience</div>
+        {data.experience.filter(exp=>exp.role||exp.clinic).map(exp=>(
+          <div key={exp.id} style={{marginBottom:16}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+              <div><div style={{fontWeight:700,fontSize:13,color:t.accent}}>{exp.role||"Role"}</div><div style={{fontSize:11,color:"#666",marginTop:1}}>{exp.clinic}{exp.location?` · ${exp.location}`:""}</div></div>
+              <div style={{fontSize:11,color:"#666",whiteSpace:"nowrap",marginLeft:12}}>{exp.start}{exp.start&&exp.end?" – ":""}{exp.end}</div>
+            </div>
+            <ul style={{margin:"6px 0 0",paddingLeft:18}}>{exp.bullets.filter(b=>b.trim()).map((b,j)=><li key={j} style={{fontSize:12,color:"#333",lineHeight:1.65,marginBottom:2}}>{b}</li>)}</ul>
+          </div>
+        ))}
+      </div>}
+      {data.education.some(e=>e.degree||e.school)&&<><div style={sh}>Education</div>{data.education.map(ed=>(ed.degree||ed.school)?<div key={ed.id} style={{marginBottom:8,display:"flex",justifyContent:"space-between"}}>
+        <div><div style={{fontWeight:700,fontSize:13,color:t.accent}}>{ed.degree}</div><div style={{fontSize:11,color:"#666"}}>{ed.school}{ed.honors?` · ${ed.honors}`:""}</div></div>
+        <div style={{fontSize:11,color:"#666",whiteSpace:"nowrap",marginLeft:12}}>{ed.year}</div>
+      </div>:null)}</>}
+    </div>
+  </div>;
+}
+
+function App(){
+  const [d,sd]=useState(blank());
+  const [tmpl,stmpl]=useState("emerald");
+  const [tab,stab]=useState("contact");
+  const [view,sview]=useState("split");
+  const [saved,ssaved]=useState(false);
+  const set=(f,v)=>sd(x=>({...x,[f]:v}));
+
+  const togSkill=sk=>set("skills",d.skills.includes(sk)?d.skills.filter(s=>s!==sk):[...d.skills,sk]);
+  const addCSk=()=>{const s=d.csk.trim();if(s&&!d.skills.includes(s)){set("skills",[...d.skills,s]);set("csk","");}};
+  const togCert=c=>set("certifications",d.certifications.includes(c)?d.certifications.filter(x=>x!==c):[...d.certifications,c]);
+  const addCCe=()=>{const c=d.cce.trim();if(c&&!d.certifications.includes(c)){set("certifications",[...d.certifications,c]);set("cce","");}};
+
+  const ue=(id,f,v)=>set("experience",d.experience.map(e=>e.id===id?{...e,[f]:v}:e));
+  const ub=(id,j,v)=>set("experience",d.experience.map(e=>e.id===id?{...e,bullets:e.bullets.map((b,i)=>i===j?v:b)}:e));
+  const ab=id=>set("experience",d.experience.map(e=>e.id===id?{...e,bullets:[...e.bullets,""]}:e));
+  const rb=(id,j)=>set("experience",d.experience.map(e=>e.id===id?{...e,bullets:e.bullets.filter((_,i)=>i!==j)}:e));
+  const addExp=()=>set("experience",[...d.experience,{id:Date.now(),role:"",clinic:"",location:"",start:"",end:"",bullets:[""]}]);
+  const rmExp=id=>set("experience",d.experience.filter(e=>e.id!==id));
+  const ued=(id,f,v)=>set("education",d.education.map(e=>e.id===id?{...e,[f]:v}:e));
+  const addEd=()=>set("education",[...d.education,{id:Date.now(),degree:"",school:"",year:"",honors:""}]);
+  const rmEd=id=>set("education",d.education.filter(e=>e.id!==id));
+
+  const saveD=()=>{localStorage.setItem("vtr_d",JSON.stringify(d));localStorage.setItem("vtr_t",tmpl);ssaved(true);setTimeout(()=>ssaved(false),2000);};
+  const loadD=()=>{const x=localStorage.getItem("vtr_d");const t=localStorage.getItem("vtr_t");if(x)sd(JSON.parse(x));if(t)stmpl(t);};
+  const clearD=()=>{if(window.confirm("Clear all data and start fresh?"))sd(blank());};
+
+  const printR=()=>{
+    const el=document.getElementById("resume-out");
+    if(!el)return;
+    const w=window.open("","_blank");
+    w.document.write(`<!DOCTYPE html><html><head><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif}@page{margin:0.4in;size:letter}</style></head><body>`+el.outerHTML+`</body></html>`);
+    w.document.close();setTimeout(()=>w.print(),600);
+  };
+
+  const TABS=[{id:"contact",icon:"👤",label:"Contact"},{id:"summary",icon:"📝",label:"Summary"},{id:"skills",icon:"⚕️",label:"Skills"},{id:"certs",icon:"🎓",label:"Certs"},{id:"experience",icon:"💼",label:"Experience"},{id:"education",icon:"🏫",label:"Education"}];
+  const tb=on=>({padding:"6px 13px",borderRadius:20,border:"none",cursor:"pointer",fontSize:12,fontWeight:600,background:on?A:"rgba(82,183,136,.12)",color:on?"#fff":A2,transition:"all .15s"});
+  const vb=v=>({padding:"6px 14px",border:`1.5px solid ${A2}`,borderRadius:20,cursor:"pointer",fontSize:12,fontWeight:600,background:view===v?A2:"transparent",color:view===v?"#fff":A2});
+
+  return <div style={{minHeight:"100vh",background:"linear-gradient(135deg,#0d1f14 0%,#1a3326 50%,#0d1f14 100%)"}}>
+    <style>{`::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#1a3326}::-webkit-scrollbar-thumb{background:${A2};border-radius:3px}`}</style>
+
+    {/* TOP BAR */}
+    <div style={{background:"rgba(0,0,0,.38)",backdropFilter:"blur(14px)",borderBottom:`1px solid ${A2}33`,padding:"12px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:10}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <span style={{fontSize:24}}>🐾</span>
+        <div>
+          <div style={{fontFamily:"'Playfair Display',serif",color:"#fff",fontSize:17,fontWeight:700}}>VetTech Resume Builder</div>
+          <div style={{color:A2,fontSize:10,letterSpacing:"0.12em",textTransform:"uppercase"}}>Professional Resumes for Veterinary Technicians</div>
+        </div>
+      </div>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}>
+        <button style={vb("editor")} onClick={()=>sview("editor")}>✏️ Editor</button>
+        <button style={vb("split")}  onClick={()=>sview("split")} >⚡ Split</button>
+        <button style={vb("preview")} onClick={()=>sview("preview")}>👁 Preview</button>
+        <div style={{width:1,height:20,background:A2+"44",margin:"0 4px"}}/>
+        <button onClick={saveD} style={{padding:"6px 12px",borderRadius:20,border:`1.5px solid ${A2}`,background:"transparent",color:saved?"#4ade80":A2,fontSize:12,cursor:"pointer",fontWeight:600}}>{saved?"✓ Saved":"💾 Save"}</button>
+        <button onClick={loadD} style={{padding:"6px 12px",borderRadius:20,border:`1.5px solid ${A2}44`,background:"transparent",color:A2,fontSize:12,cursor:"pointer"}}>📂 Load</button>
+        <button onClick={printR} style={{padding:"6px 14px",borderRadius:20,border:"none",background:A,color:"#fff",fontSize:12,cursor:"pointer",fontWeight:700}}>🖨 Print / PDF</button>
+      </div>
+    </div>
+
+    <div style={{display:"flex",height:"calc(100vh - 62px)"}}>
+      {/* EDITOR */}
+      {(view==="editor"||view==="split")&&<div style={{width:view==="split"?"42%":"100%",overflowY:"auto",background:"rgba(255,255,255,.025)",borderRight:`1px solid ${A2}22`}}>
+        <div style={{padding:"14px 18px 0",borderBottom:`1px solid ${A2}22`}}>
+          <div style={{color:A2,fontSize:10,fontWeight:700,letterSpacing:"0.15em",textTransform:"uppercase",marginBottom:8}}>Resume Template</div>
+          <div style={{display:"flex",gap:7,flexWrap:"wrap",paddingBottom:12}}>
+            {TMPLS.map(t=><button key={t.id} onClick={()=>stmpl(t.id)} style={{display:"flex",alignItems:"center",gap:6,padding:"5px 12px",borderRadius:20,border:tmpl===t.id?`2px solid ${A2}`:`1.5px solid ${A2}44`,background:tmpl===t.id?A2+"22":"transparent",color:tmpl===t.id?"#fff":A2,cursor:"pointer",fontSize:12,fontWeight:600}}>
+              <span style={{width:11,height:11,borderRadius:"50%",background:t.hbg,display:"inline-block"}}/>{t.label}
+            </button>)}
+          </div>
+          <div style={{display:"flex",gap:4,flexWrap:"wrap",paddingBottom:10}}>
+            {TABS.map(t=><button key={t.id} onClick={()=>stab(t.id)} style={tb(tab===t.id)}>{t.icon} {t.label}</button>)}
+          </div>
+        </div>
+        <div style={{padding:"18px"}}>
+
+          {tab==="contact"&&<div><SH t="Contact Information"/>
+            <div style={{background:"rgba(82,183,136,.1)",border:`1px solid ${A2}44`,borderRadius:8,padding:"9px 13px",marginBottom:14,display:"flex",alignItems:"center",gap:10}}>
+              <span style={{fontSize:18}}>🎙️</span>
+              <div style={{color:"#9dcfb2",fontSize:12,lineHeight:1.5}}><strong style={{color:A2}}>Voice Input enabled!</strong> Click the green 🎤 mic button on any field to speak your answer. Works in Chrome and Edge.</div>
+            </div>
+            <Inp label="Full Name" value={d.name} onChange={v=>set("name",v)} placeholder="Jane Smith, RVT"/>
+            <Inp label="Professional Title" value={d.title} onChange={v=>set("title",v)} placeholder="Veterinary Technician"/>
+            <Inp label="Phone" value={d.phone} onChange={v=>set("phone",v)} placeholder="(555) 123-4567"/>
+            <Inp label="Email" value={d.email} onChange={v=>set("email",v)} placeholder="jane@email.com" type="email"/>
+            <Inp label="City, State" value={d.location} onChange={v=>set("location",v)} placeholder="Austin, TX"/>
+            <Inp label="LinkedIn (optional)" value={d.linkedin} onChange={v=>set("linkedin",v)} placeholder="linkedin.com/in/yourname"/>
+          </div>}
+
+          {tab==="summary"&&<div><SH t="Professional Summary"/>
+            <Tip title="PRO TIP">3–4 sentences: lead with years of experience, highlight 2–3 top specialties, then state your career goal. Mirror keywords from the job posting.</Tip>
+            <Txta label="Summary" value={d.summary} onChange={v=>set("summary",v)} rows={6}
+              placeholder="Dedicated Registered Veterinary Technician with 5+ years of experience in small animal and emergency medicine. Skilled in anesthesia monitoring, advanced venipuncture, and client education. Known for calm patient handling using Fear Free techniques. Seeking to contribute to a progressive, patient-centered practice committed to exceptional care."/>
+          </div>}
+
+          {tab==="skills"&&<div><SH t="Clinical Skills"/>
+            <p style={{color:"#9dcfb2",fontSize:12,marginBottom:12}}>Click a skill to add it. Green = selected. Add custom skills below.</p>
+            <div style={{marginBottom:16}}>{SKILLS.map(sk=><button key={sk} onClick={()=>togSkill(sk)} style={{display:"inline-block",margin:"3px",padding:"4px 11px",borderRadius:20,border:`1.5px solid ${d.skills.includes(sk)?A:A2+"55"}`,background:d.skills.includes(sk)?A:"transparent",color:d.skills.includes(sk)?"#fff":A2,fontSize:12,cursor:"pointer",fontWeight:d.skills.includes(sk)?600:400,transition:"all .15s"}}>{d.skills.includes(sk)?"✓ ":""}{sk}</button>)}</div>
+            <div style={{display:"flex",gap:8}}>
+              <input value={d.csk} onChange={e=>set("csk",e.target.value)} onKeyDown={e=>e.key==="Enter"&&addCSk()} placeholder="Add custom skill and press Enter…" style={{flex:1,padding:"7px 12px",borderRadius:8,border:`1.5px solid ${A2}55`,background:"#FAFFF9",fontSize:13,color:DARK,outline:"none"}}/>
+              <button onClick={addCSk} style={{padding:"7px 16px",borderRadius:8,border:"none",background:A,color:"#fff",cursor:"pointer",fontWeight:600,fontSize:13}}>+ Add</button>
+            </div>
+            {d.skills.length>0&&<div style={{marginTop:12}}>
+              <div style={{color:"#9dcfb2",fontSize:11,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.08em"}}>Selected ({d.skills.length})</div>
+              {d.skills.map(sk=><span key={sk} style={{display:"inline-flex",alignItems:"center",gap:4,background:A+"18",border:`1px solid ${A}55`,color:A,borderRadius:20,padding:"3px 10px 3px 12px",fontSize:12,fontWeight:500,margin:"2px 3px"}}>{sk}<button onClick={()=>togSkill(sk)} style={{background:"none",border:"none",color:A,cursor:"pointer",fontSize:14,lineHeight:1,padding:0,marginLeft:2}}>×</button></span>)}
+            </div>}
+          </div>}
+
+          {tab==="certs"&&<div><SH t="Certifications & Credentials"/>
+            <p style={{color:"#9dcfb2",fontSize:12,marginBottom:12}}>Select all you hold. Credentials display in gold on your resume.</p>
+            {CERTS.map(c=><button key={c} onClick={()=>togCert(c)} style={{display:"block",width:"100%",textAlign:"left",marginBottom:6,padding:"8px 14px",borderRadius:8,border:`1.5px solid ${d.certifications.includes(c)?GOLD:A2+"44"}`,background:d.certifications.includes(c)?GOLD+"18":"transparent",color:d.certifications.includes(c)?GOLD:A2,fontSize:13,cursor:"pointer",fontWeight:d.certifications.includes(c)?600:400,transition:"all .15s"}}>{d.certifications.includes(c)?"✓ ":"○ "}{c}</button>)}
+            <div style={{display:"flex",gap:8,marginTop:12}}>
+              <input value={d.cce} onChange={e=>set("cce",e.target.value)} onKeyDown={e=>e.key==="Enter"&&addCCe()} placeholder="Add custom certification…" style={{flex:1,padding:"7px 12px",borderRadius:8,border:`1.5px solid ${A2}55`,background:"#FAFFF9",fontSize:13,color:DARK,outline:"none"}}/>
+              <button onClick={addCCe} style={{padding:"7px 16px",borderRadius:8,border:"none",background:GOLD,color:"#fff",cursor:"pointer",fontWeight:600,fontSize:13}}>+ Add</button>
+            </div>
+          </div>}
+
+          {tab==="experience"&&<div><SH t="Professional Experience"/>
+            <Tip title="BULLET FORMULA">Action verb + task + result/metric. e.g. "Monitored anesthesia for 10–15 surgical patients daily, maintaining 100% recovery rate" · "Trained 4 new techs on venipuncture, reducing repeat attempts by 30%"</Tip>
+            {d.experience.map((exp,i)=><div key={exp.id} style={{background:"rgba(255,255,255,.04)",borderRadius:10,border:`1px solid ${A2}33`,padding:14,marginBottom:14}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                <span style={{color:A2,fontSize:12,fontWeight:700}}>Position {i+1}</span>
+                {d.experience.length>1&&<button onClick={()=>rmExp(exp.id)} style={{background:"none",border:"none",color:"#e88",cursor:"pointer",fontSize:12}}>✕ Remove</button>}
+              </div>
+              <Inp sm label="Job Title" value={exp.role} onChange={v=>ue(exp.id,"role",v)} placeholder="Veterinary Technician"/>
+              <Inp sm label="Clinic / Hospital" value={exp.clinic} onChange={v=>ue(exp.id,"clinic",v)} placeholder="City Animal Hospital"/>
+              <Inp sm label="Location" value={exp.location} onChange={v=>ue(exp.id,"location",v)} placeholder="Austin, TX"/>
+              <div style={{display:"flex",gap:8}}>
+                <div style={{flex:1}}><Inp sm label="Start Date" value={exp.start} onChange={v=>ue(exp.id,"start",v)} placeholder="Jan 2021"/></div>
+                <div style={{flex:1}}><Inp sm label="End Date" value={exp.end} onChange={v=>ue(exp.id,"end",v)} placeholder="Present"/></div>
+              </div>
+              <div style={{color:A2,fontSize:11,fontWeight:700,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.08em"}}>Accomplishment Bullets</div>
+              {exp.bullets.map((b,j)=><div key={j} style={{display:"flex",gap:6,marginBottom:6}}>
+                <input value={b} onChange={e=>ub(exp.id,j,e.target.value)} placeholder={`Bullet ${j+1}…`} style={{flex:1,padding:"6px 10px",borderRadius:6,border:`1.5px solid ${A2}55`,background:"#FAFFF9",fontSize:12,color:DARK,outline:"none"}}/>
+                {exp.bullets.length>1&&<button onClick={()=>rb(exp.id,j)} style={{background:"none",border:"none",color:"#e88",cursor:"pointer",fontSize:14}}>✕</button>}
+              </div>)}
+              <button onClick={()=>ab(exp.id)} style={{background:"none",border:`1px dashed ${A2}77`,borderRadius:6,color:A2,padding:"5px 12px",cursor:"pointer",fontSize:12,marginTop:4}}>+ Add bullet</button>
+            </div>)}
+            <button onClick={addExp} style={{width:"100%",padding:10,border:`1.5px dashed ${A2}77`,borderRadius:10,background:"transparent",color:A2,cursor:"pointer",fontSize:13,fontWeight:600}}>+ Add Another Position</button>
+          </div>}
+
+          {tab==="education"&&<div><SH t="Education"/>
+            {d.education.map((ed,i)=><div key={ed.id} style={{background:"rgba(255,255,255,.04)",borderRadius:10,border:`1px solid ${A2}33`,padding:14,marginBottom:14}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                <span style={{color:A2,fontSize:12,fontWeight:700}}>Education {i+1}</span>
+                {d.education.length>1&&<button onClick={()=>rmEd(ed.id)} style={{background:"none",border:"none",color:"#e88",cursor:"pointer",fontSize:12}}>✕ Remove</button>}
+              </div>
+              <Inp sm label="Degree / Program" value={ed.degree} onChange={v=>ued(ed.id,"degree",v)} placeholder="A.A.S. Veterinary Technology"/>
+              <Inp sm label="School / College" value={ed.school} onChange={v=>ued(ed.id,"school",v)} placeholder="Austin Community College"/>
+              <div style={{display:"flex",gap:8}}>
+                <div style={{flex:1}}><Inp sm label="Year" value={ed.year} onChange={v=>ued(ed.id,"year",v)} placeholder="2020"/></div>
+                <div style={{flex:1}}><Inp sm label="Honors (opt.)" value={ed.honors} onChange={v=>ued(ed.id,"honors",v)} placeholder="Cum Laude"/></div>
+              </div>
+            </div>)}
+            <button onClick={addEd} style={{width:"100%",padding:10,border:`1.5px dashed ${A2}77`,borderRadius:10,background:"transparent",color:A2,cursor:"pointer",fontSize:13,fontWeight:600}}>+ Add Education</button>
+            <div style={{marginTop:20,padding:"14px",borderRadius:10,background:"rgba(183,137,42,.08)",border:`1px solid ${GOLD}44`}}>
+              <div style={{color:GOLD,fontSize:11,fontWeight:700,marginBottom:8}}>🔧 DATA TOOLS</div>
+              <button onClick={clearD} style={{padding:"7px 14px",borderRadius:8,border:"1px solid #e8866688",background:"transparent",color:"#e88",cursor:"pointer",fontSize:12}}>🗑 Clear All Data</button>
+              <div style={{color:"#9dcfb2",fontSize:11,marginTop:8}}>Use 💾 Save and 📂 Load in the top bar to preserve your work between sessions.</div>
+            </div>
+          </div>}
+        </div>
+      </div>}
+
+      {/* PREVIEW */}
+      {(view==="preview"||view==="split")&&<div style={{flex:1,overflowY:"auto",background:"rgba(0,0,0,.18)",padding:"22px"}}>
+        <div style={{marginBottom:14,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div style={{color:A2,fontSize:11,fontWeight:700,letterSpacing:"0.15em",textTransform:"uppercase"}}>Live Preview</div>
+          <button onClick={printR} style={{padding:"6px 16px",borderRadius:20,border:"none",background:A,color:"#fff",cursor:"pointer",fontSize:12,fontWeight:700}}>🖨 Print / Save PDF</button>
+        </div>
+        <Preview data={d} tmpl={tmpl}/>
+      </div>}
+    </div>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
