@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vet Tech Resume Builder — Instant Download | ATS-Friendly Templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:   #0F6E56;
+  --teal2:  #1D9E75;
+  --teal3:  #E1F5EE;
+  --purple: #534AB7;
+  --purp2:  #EEEDFE;
+  --coral:  #C94B25;
+  --coral2: #FAECE7;
+  --gold:   #B97B18;
+  --gold2:  #FAEEDA;
+  --ink:    #1A1A1A;
+  --muted:  #5A5A5A;
+  --light:  #F7F5F0;
+  --white:  #FFFFFF;
+  --border: rgba(0,0,0,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:100}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-paw{width:36px;height:36px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.nav-paw svg{width:20px;height:20px;fill:#fff}
+.nav-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--teal)}
+.nav-badge{background:var(--gold2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:500}
+.buy-btn{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s}
+.buy-btn:hover{background:#085041}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:92vh;align-items:stretch}
+.hero-left{padding:72px 64px 64px;display:flex;flex-direction:column;justify-content:center;background:var(--white)}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.eyebrow-pill{background:var(--teal3);color:var(--teal);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:500;letter-spacing:.04em}
+.stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+.hero-h1{font-family:'Playfair Display',serif;font-size:48px;line-height:1.12;font-weight:600;margin-bottom:20px;color:var(--ink)}
+.hero-h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{font-size:16px;color:var(--muted);max-width:460px;margin-bottom:32px;line-height:1.7}
+.hero-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:28px}
+.price-main{font-size:38px;font-weight:500;color:var(--teal);font-family:'Playfair Display',serif}
+.price-sub{font-size:14px;color:var(--muted)}
+.price-was{font-size:16px;color:#aaa;text-decoration:line-through}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.cta-primary{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:14px 32px;font-size:16px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s;display:flex;align-items:center;gap:8px}
+.cta-primary:hover{background:#085041}
+.cta-secondary{background:transparent;color:var(--teal);border:1.5px solid var(--teal);border-radius:10px;padding:14px 24px;font-size:16px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.cta-secondary:hover{background:var(--teal3)}
+.trust-row{display:flex;gap:20px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.trust-icon{width:18px;height:18px;background:var(--teal3);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.trust-icon svg{width:10px;height:10px;stroke:var(--teal);fill:none;stroke-width:2.5}
+
+/* HERO RIGHT — preview mosaic */
+.hero-right{background:var(--light);display:flex;align-items:center;justify-content:center;padding:40px 32px;position:relative;overflow:hidden}
+.hero-right::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(15,110,86,.03) 0,rgba(15,110,86,.03) 1px,transparent 1px,transparent 12px)}
+.preview-stack{position:relative;width:340px;height:440px}
+.preview-card{position:absolute;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.10);overflow:hidden}
+.pc-back{width:280px;height:380px;top:30px;right:0;transform:rotate(3deg)}
+.pc-mid{width:280px;height:380px;top:15px;left:20px;transform:rotate(-2deg)}
+.pc-front{width:290px;height:390px;top:0;left:0;transform:rotate(0deg);z-index:3}
+.pc-header{height:60px;display:flex;align-items:center;padding:0 16px;gap:10px}
+.pc-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0}
+.pc-name{font-size:11px;font-weight:600;color:#fff}
+.pc-sub-name{font-size:9px;color:rgba(255,255,255,.75)}
+.pc-body{padding:12px 14px}
+.pc-section{margin-bottom:8px}
+.pc-sec-label{font-size:8px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding-bottom:2px;margin-bottom:5px;border-bottom-width:1.5px;border-bottom-style:solid}
+.pc-line{height:6px;background:#E5E5E5;border-radius:3px;margin-bottom:4px}
+.pc-line.short{width:60%}
+.pc-line.med{width:80%}
+.pc-pills{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.pc-pill{height:14px;border-radius:20px;display:inline-block}
+.floating-badge{position:absolute;background:#fff;border-radius:10px;padding:8px 14px;font-size:11px;font-weight:500;box-shadow:0 2px 12px rgba(0,0,0,.12);white-space:nowrap;display:flex;align-items:center;gap:6px;z-index:10}
+.fb-tl{top:-8px;left:-16px;color:var(--teal)}
+.fb-br{bottom:20px;right:-20px;color:var(--purple)}
+.fb-dot{width:8px;height:8px;border-radius:50%}
+
+/* FEATURES */
+.features{padding:80px 64px;background:var(--white)}
+.section-eyebrow{text-align:center;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.section-h2{text-align:center;font-family:'Playfair Display',serif;font-size:38px;font-weight:600;margin-bottom:12px}
+.section-sub{text-align:center;font-size:15px;color:var(--muted);max-width:520px;margin:0 auto 56px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
+.feat-card{background:var(--light);border-radius:14px;padding:28px 24px;transition:transform .15s}
+.feat-card:hover{transform:translateY(-3px)}
+.feat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.feat-icon.teal{background:var(--teal3)}
+.feat-icon.purple{background:var(--purp2)}
+.feat-icon.coral{background:var(--coral2)}
+.feat-icon.gold{background:var(--gold2)}
+.feat-icon svg{width:22px;height:22px;stroke-width:1.8}
+.feat-title{font-size:15px;font-weight:500;margin-bottom:8px}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* TEMPLATES */
+.templates{padding:80px 64px;background:var(--light)}
+.templates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto}
+.tmpl-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:transform .15s}
+.tmpl-card:hover{transform:translateY(-4px)}
+.tmpl-preview{height:180px;display:flex;align-items:flex-start;overflow:hidden;padding:12px;gap:0}
+.tmpl-label{padding:14px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.tmpl-name{font-size:13px;font-weight:500}
+.tmpl-color-dot{width:12px;height:12px;border-radius:50%}
+.mini-resume{width:100%;font-size:6px;line-height:1.4;background:#fff;border-radius:6px;overflow:hidden;flex-shrink:0}
+.mr-header{padding:8px 10px;display:flex;gap:6px;align-items:center}
+.mr-av{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:5px;font-weight:600;color:#fff;flex-shrink:0}
+.mr-htext{flex:1}
+.mr-name{font-size:7px;font-weight:600;color:#fff;line-height:1}
+.mr-sub{font-size:5px;color:rgba(255,255,255,.75);margin-top:1px}
+.mr-body{padding:6px 8px}
+.mr-sec{margin-bottom:5px}
+.mr-sec-title{font-size:5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding-bottom:1px;margin-bottom:3px;border-bottom-width:1px;border-bottom-style:solid}
+.mr-line{height:3px;background:#E5E5E5;border-radius:2px;margin-bottom:2px}
+.mr-pills{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.mr-pill{height:7px;border-radius:20px;padding:0 4px;display:flex;align-items:center;font-size:4px}
+
+/* WHAT'S INCLUDED */
+.included{padding:80px 64px;background:#fff}
+.included-inner{max-width:760px;margin:0 auto}
+.included-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.inc-item{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--light);border-radius:10px}
+.inc-check{width:24px;height:24px;border-radius:6px;background:var(--teal3);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.inc-check svg{width:13px;height:13px;stroke:var(--teal);fill:none;stroke-width:2.5}
+.inc-text{font-size:13px;color:var(--ink);line-height:1.5}
+.inc-text strong{display:block;font-weight:500;margin-bottom:2px}
+
+/* REVIEWS */
+.reviews{padding:80px 64px;background:var(--light)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto}
+.review-card{background:#fff;border-radius:14px;padding:24px;border:1px solid var(--border)}
+.review-stars{color:var(--gold);font-size:13px;letter-spacing:1px;margin-bottom:10px}
+.review-text{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;font-style:italic}
+.review-author{display:flex;align-items:center;gap:10px}
+.review-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff}
+.review-name{font-size:13px;font-weight:500}
+.review-role{font-size:11px;color:var(--muted)}
+
+/* FAQ */
+.faq{padding:80px 64px;background:#fff}
+.faq-inner{max-width:640px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;gap:16px}
+.faq-a{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.7;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-chevron{width:20px;height:20px;flex-shrink:0;transition:transform .2s;stroke:var(--teal);fill:none;stroke-width:2}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+
+/* FOOTER CTA */
+.footer-cta{background:var(--teal);padding:64px;text-align:center}
+.footer-cta h2{font-family:'Playfair Display',serif;font-size:36px;font-weight:600;color:#fff;margin-bottom:12px}
+.footer-cta p{color:rgba(255,255,255,.8);font-size:15px;max-width:440px;margin:0 auto 28px}
+.footer-cta .cta-primary{background:#fff;color:var(--teal);margin:0 auto;display:inline-flex}
+.footer-cta .cta-primary:hover{background:#E1F5EE}
+
+footer{background:#0a4030;padding:24px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer p{font-size:12px;color:rgba(255,255,255,.5)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.5);text-decoration:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:fadeUp .6s ease both}
+.hero-left>*:nth-child(1){animation-delay:.05s}
+.hero-left>*:nth-child(2){animation-delay:.12s}
+.hero-left>*:nth-child(3){animation-delay:.2s}
+.hero-left>*:nth-child(4){animation-delay:.27s}
+.hero-left>*:nth-child(5){animation-delay:.34s}
+.hero-left>*:nth-child(6){animation-delay:.4s}
+.hero-right{animation:fadeUp .8s .2s ease both}
+
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:48px 24px}
+  .hero-h1{font-size:34px}
+  .features-grid,.templates-grid,.reviews-grid,.included-grid{grid-template-columns:1fr}
+  .features,.templates,.included,.reviews,.faq,.footer-cta,.nav{padding-left:24px;padding-right:24px}
+  footer{padding:20px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-paw">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="white"/><path d="M8.5 6.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm7 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM12 17c-2.67 0-8 1.34-8 4v1h16v-1c0-2.66-5.33-4-8-4z" fill="white" opacity=".5"/></svg>
+    </div>
+    <span class="nav-title">VetTech Resume Pro</span>
+  </div>
+  <div class="nav-badge">⭐ Instant digital download</div>
+  <button class="buy-btn" onclick="document.getElementById('buy').scrollIntoView({behavior:'smooth'})">Get it now — $9</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-pill">Digital download · Instant access</span>
+      <span class="stars">★★★★★</span>
+      <span style="font-size:12px;color:var(--muted)">4.9 (200+ sales)</span>
+    </div>
+    <h1 class="hero-h1">Land your dream<br><em>vet tech job</em><br>faster.</h1>
+    <p class="hero-sub">A professional resume builder made specifically for veterinary technicians — ATS-optimized, expertly designed, and packed with the exact skills and keywords hiring managers look for.</p>
+    <div class="hero-price-row">
+      <span class="price-main">$9.00</span>
+      <span class="price-was">$24</span>
+      <span class="price-sub">one-time · instant download</span>
+    </div>
+    <div class="cta-row" id="buy">
+      <button class="cta-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Add to cart on Etsy
+      </button>
+      <button class="cta-secondary">Preview templates</button>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        ATS-friendly
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        3 pro templates
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        6 accent colors
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        30+ vet tech skills
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="preview-stack">
+      <!-- Back card: purple sidebar -->
+      <div class="preview-card pc-back">
+        <div class="mr-header" style="background:#534AB7">
+          <div class="mr-av" style="background:rgba(255,255,255,.2);font-size:8px;color:#fff">JR</div>
+          <div class="mr-htext">
+            <div class="mr-name">Jordan Rivera, RVT</div>
+            <div class="mr-sub">Registered Vet Technician</div>
+          </div>
+        </div>
+        <div class="mr-body">
+          <div class="mr-sec"><div class="mr-sec-title" style="color:#534AB7;border-bottom-color:#AFA9EC">Skills</div>
+          <div class="mr-pills"><span class="mr-pill" style="background:#EEEDFE;color:#3C3489">IV catheter</span><span class="mr-pill" style="background:#EEEDFE;color:#3C3489">Anesthesia</span><span class="mr-pill" style="background:#EEEDFE;color:#3C3489">Surgery prep</span></div></div>
+          <div class="mr-sec"><div class="mr-sec-title" style="color:#534AB7;border-bottom-color:#AFA9EC">Experience</div>
+          <div class="mr-line"></div><div class="mr-line short"></div></div>
+        </div>
+      </div>
+      <!-- Mid card: coral -->
+      <div class="preview-card pc-mid">
+        <div class="mr-header" style="background:#C94B25">
+          <div class="mr-av" style="background:rgba(255,255,255,.2);font-size:8px;color:#fff">SA</div>
+          <div class="mr-htext">
+            <div class="mr-name">Sam Avery, LVT</div>
+            <div class="mr-sub">Licensed Vet Technician</div>
+          </div>
+        </div>
+        <div class="mr-body">
+          <div class="mr-sec"><div class="mr-sec-title" style="color:#C94B25;border-bottom-color:#F0997B">Certifications</div>
+          <div class="mr-pills"><span class="mr-pill" style="background:#FAECE7;color:#712B13">Fear Free</span><span class="mr-pill" style="background:#FAECE7;color:#712B13">VTNE</span><span class="mr-pill" style="background:#FAECE7;color:#712B13">RECOVER CPR</span></div></div>
+          <div class="mr-sec"><div class="mr-sec-title" style="color:#C94B25;border-bottom-color:#F0997B">Experience</div>
+          <div class="mr-line med"></div><div class="mr-line short"></div></div>
+        </div>
+      </div>
+      <!-- Front card: teal -->
+      <div class="preview-card pc-front">
+        <div class="mr-header" style="background:#0F6E56;padding:10px 14px">
+          <div class="mr-av" style="background:rgba(255,255,255,.2);font-size:9px;color:#fff;width:22px;height:22px">AL</div>
+          <div class="mr-htext">
+            <div class="mr-name" style="font-size:10px">Alex Lee, RVT</div>
+            <div class="mr-sub">Registered Vet Technician · Detroit, MI</div>
+          </div>
+        </div>
+        <div class="mr-body">
+          <div class="mr-sec"><div class="mr-sec-title" style="color:#0F6E56;border-bottom-color:#1D9E75;font-size:6px">Summary</div>
+          <div class="mr-line med"></div><div class="mr-line"></div><div class="mr-line short"></div></div>
+          <div class="mr-sec"><div class="mr-sec-title" style="color:#0F6E56;border-bottom-color:#1D9E75;font-size:6px">Clinical skills</div>
+          <div class="mr-pills">
+            <span class="mr-pill" style="background:#E1F5EE;color:#085041">IV catheter</span>
+            <span class="mr-pill" style="background:#E1F5EE;color:#085041">Anesthesia</span>
+            <span class="mr-pill" style="background:#E1F5EE;color:#085041">Radiography</span>
+            <span class="mr-pill" style="background:#E1F5EE;color:#085041">Dental prophy</span>
+            <span class="mr-pill" style="background:#E1F5EE;color:#085041">Triage</span>
+            <span class="mr-pill" style="background:#FAEEDA;color:#633806">VTNE</span>
+            <span class="mr-pill" style="background:#FAEEDA;color:#633806">Fear Free</span>
+          </div></div>
+          <div class="mr-sec"><div class="mr-sec-title" style="color:#0F6E56;border-bottom-color:#1D9E75;font-size:6px">Experience</div>
+          <div class="mr-line med"></div><div class="mr-line short"></div>
+          <div class="mr-line"></div><div class="mr-line med"></div></div>
+        </div>
+      </div>
+      <!-- Floating badges -->
+      <div class="floating-badge fb-tl">
+        <div class="fb-dot" style="background:#1D9E75"></div>
+        ATS score: 97%
+      </div>
+      <div class="floating-badge fb-br">
+        <div class="fb-dot" style="background:#534AB7"></div>
+        3 color themes
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-eyebrow">Why vet techs love it</div>
+  <h2 class="section-h2">Built for the way hiring actually works</h2>
+  <p class="section-sub">Generic resume templates aren't built for vet tech roles. This one is — with the exact keywords, certifications, and clinical skills that get you past the ATS and in front of hiring managers.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      </div>
+      <div class="feat-title">ATS-optimized keywords</div>
+      <div class="feat-desc">30+ pre-loaded clinical skills, certifications, and software keywords that applicant tracking systems are programmed to find — just check the ones you have.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <div class="feat-title">3 stunning templates</div>
+      <div class="feat-desc">Bold header, modern sidebar, and elegant split-column layouts. Each designed to look polished whether printed or opened on a recruiter's screen.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon coral">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C94B25"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 3 4 3 4-3 4-3M9 9h.01M15 9h.01"/></svg>
+      </div>
+      <div class="feat-title">6 accent color choices</div>
+      <div class="feat-desc">Teal, purple, coral, blue, amber, or pink — match your personality or the practice you're applying to. All colors are professional and print-safe.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B97B18"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="feat-title">Guided step-by-step builder</div>
+      <div class="feat-desc">No design experience needed. Fill in each section, watch your resume build live, and export when ready. Takes under 20 minutes.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 000 4h6a2 2 0 000-4M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      </div>
+      <div class="feat-title">Certifications & credentials</div>
+      <div class="feat-desc">VTNE, Fear Free, RECOVER CPR, state licensure, VTS specialties, and 10 more — presented beautifully as badges that catch the eye.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div class="feat-title">AI polish included</div>
+      <div class="feat-desc">Built-in AI feedback button reviews your completed resume, suggests improvements, and rewrites your bullet points with powerful action verbs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES PREVIEW -->
+<section class="templates">
+  <div class="section-eyebrow">Template gallery</div>
+  <h2 class="section-h2">Three layouts, endless combinations</h2>
+  <p class="section-sub">Every template works with all 6 accent colors — that's 18 unique looks to choose from.</p>
+  <div class="templates-grid">
+    <div class="tmpl-card">
+      <div class="tmpl-preview" style="background:#F7F5F0;justify-content:center">
+        <div class="mini-resume" style="width:160px">
+          <div style="background:#0F6E56;padding:8px 10px;display:flex;align-items:center;gap:5px">
+            <div style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:6px;color:#fff;font-weight:600;flex-shrink:0">AL</div>
+            <div><div style="font-size:8px;font-weight:600;color:#fff">Alex Lee, RVT</div><div style="font-size:6px;color:rgba(255,255,255,.7)">Registered Vet Technician</div></div>
+          </div>
+          <div style="padding:7px 9px">
+            <div style="font-size:5.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#0F6E56;border-bottom:1px solid #1D9E75;padding-bottom:1px;margin-bottom:4px">Summary</div>
+            <div style="height:3px;background:#ddd;border-radius:2px;margin-bottom:2px;width:100%"></div>
+            <div style="height:3px;background:#ddd;border-radius:2px;margin-bottom:5px;width:75%"></div>
+            <div style="font-size:5.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#0F6E56;border-bottom:1px solid #1D9E75;padding-bottom:1px;margin-bottom:4px">Clinical Skills</div>
+            <div style="display:flex;flex-wrap:wrap;gap:2px">
+              <span style="background:#E1F5EE;color:#085041;font-size:4px;padding:1px 4px;border-radius:10px">IV catheter</span>
+              <span style="background:#E1F5EE;color:#085041;font-size:4px;padding:1px 4px;border-radius:10px">Anesthesia</span>
+              <span style="background:#E1F5EE;color:#085041;font-size:4px;padding:1px 4px;border-radius:10px">Radiography</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tmpl-label">
+        <span class="tmpl-name">Bold header</span>
+        <div class="tmpl-color-dot" style="background:#0F6E56"></div>
+      </div>
+    </div>
+    <div class="tmpl-card">
+      <div class="tmpl-preview" style="background:#F7F5F0;justify-content:center">
+        <div class="mini-resume" style="width:160px;display:grid;grid-template-columns:45% 1fr">
+          <div style="background:#3C3489;padding:7px 6px">
+            <div style="font-size:7px;font-weight:600;color:#fff;margin-bottom:1px">Alex Lee</div>
+            <div style="font-size:5px;color:rgba(255,255,255,.65);margin-bottom:7px">RVT</div>
+            <div style="font-size:5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:4px">Skills</div>
+            <span style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:4px;padding:1px 4px;border-radius:10px;display:inline-block;margin:1px">IV Catheter</span>
+            <span style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:4px;padding:1px 4px;border-radius:10px;display:inline-block;margin:1px">Triage</span>
+            <span style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:4px;padding:1px 4px;border-radius:10px;display:inline-block;margin:1px">Surgery</span>
+          </div>
+          <div style="padding:7px 6px;background:#fff">
+            <div style="font-size:5.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#534AB7;border-bottom:1px solid #7F77DD;padding-bottom:1px;margin-bottom:4px">Experience</div>
+            <div style="height:3px;background:#ddd;border-radius:2px;margin-bottom:2px"></div>
+            <div style="height:3px;background:#ddd;border-radius:2px;margin-bottom:2px;width:70%"></div>
+            <div style="height:3px;background:#ddd;border-radius:2px;margin-bottom:5px;width:55%"></div>
+            <div style="font-size:5.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#534AB7;border-bottom:1px solid #7F77DD;padding-bottom:1px;margin-bottom:4px">Education</div>
+            <div style="height:3px;background:#ddd;border-radius:2px;margin-bottom:2px"></div>
+            <div style="height:3px;background:#ddd;border-radius:2px;width:70%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tmpl-label">
+        <span class="tmpl-name">Modern sidebar</span>
+        <div class="tmpl-color-dot" style="background:#534AB7"></div>
+      </div>
+    </div>
+    <div class="tmpl-card">
+      <div class="tmpl-preview" style="background:#F7F5F0;justify-content:center">
+        <div class="mini-resume" style="width:160px">
+          <div style="background:#C94B25;padding:6px 10px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:9px;font-weight:600;color:#fff">Alex Lee, RVT</div><div style="font-size:5.5px;color:rgba(255,255,255,.7)">Registered Vet Technician</div></div>
+            <div style="text-align:right"><div style="font-size:5px;color:rgba(255,255,255,.8)">email@example.com</div><div style="font-size:5px;color:rgba(255,255,255,.8)">(555) 000-0000</div></div>
+          </div>
+          <div style="background:#FAECE7;padding:4px 9px"><div style="height:3px;background:#F0997B;border-radius:2px;width:100%"></div><div style="height:2px;background:#F5C4B3;border-radius:2px;margin-top:2px;width:80%"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;padding:6px 9px;gap:0">
+            <div style="padding-right:6px;border-right:1px solid #ddd">
+              <div style="font-size:5.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#C94B25;border-bottom:1.5px solid #D85A30;padding-bottom:1px;margin-bottom:3px">Experience</div>
+              <div style="height:3px;background:#ddd;border-radius:2px;margin-bottom:2px"></div>
+              <div style="height:3px;background:#ddd;border-radius:2px;width:75%"></div>
+            </div>
+            <div style="padding-left:6px">
+              <div style="font-size:5.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#C94B25;border-bottom:1.5px solid #D85A30;padding-bottom:1px;margin-bottom:3px">Skills</div>
+              <span style="background:#FAECE7;color:#712B13;font-size:4px;padding:1px 4px;border-radius:10px;display:inline-block;margin:1px">Triage</span>
+              <span style="background:#FAECE7;color:#712B13;font-size:4px;padding:1px 4px;border-radius:10px;display:inline-block;margin:1px">Dental</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tmpl-label">
+        <span class="tmpl-name">Elegant split</span>
+        <div class="tmpl-color-dot" style="background:#C94B25"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="included">
+  <div class="included-inner">
+    <div class="section-eyebrow" style="text-align:left">What you get</div>
+    <h2 class="section-h2" style="text-align:left;font-size:32px">Everything in one download</h2>
+    <div class="included-grid">
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>Interactive resume builder (HTML file)</strong>Opens in any browser — no software, no subscription.</div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>3 ATS-friendly templates</strong>Bold header, modern sidebar, and elegant split-column.</div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>30+ vet tech clinical skills</strong>Pre-loaded keywords that match what ATS systems scan for.</div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>13 certifications & credentials</strong>VTNE, Fear Free, RECOVER CPR, specialty certs & more.</div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>6 accent color themes</strong>Teal, purple, coral, blue, amber, and pink — all print-safe.</div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>AI feedback & bullet rewriter</strong>One-click AI review that polishes your experience section.</div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>Print & PDF ready</strong>Use your browser's print dialog to save as PDF in seconds.</div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="inc-text"><strong>Lifetime access & free updates</strong>Download once, reuse whenever you apply for a new job.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="section-eyebrow">Customer reviews</div>
+  <h2 class="section-h2">Vet techs are getting interviews</h2>
+  <p class="section-sub">Real feedback from real veterinary professionals.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"I applied to 6 clinics using this template and got 4 interviews. The ATS keywords made such a difference — my old resume had the same experience but never got callbacks."</div>
+      <div class="review-author">
+        <div class="review-av" style="background:#0F6E56">MK</div>
+        <div><div class="review-name">Morgan K.</div><div class="review-role">RVT · Emergency clinic</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"The sidebar template with purple is gorgeous. I actually had a hiring manager compliment my resume in the interview. So easy to use and worth every penny."</div>
+      <div class="review-author">
+        <div class="review-av" style="background:#534AB7">TN</div>
+        <div><div class="review-name">Taylor N.</div><div class="review-role">CVT · Specialty hospital</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Just graduated and was so stressed about my resume. This made it so simple — the skills checklist alone is worth it. Landed my first RVT job two weeks after downloading."</div>
+      <div class="review-author">
+        <div class="review-av" style="background:#C94B25">JL</div>
+        <div><div class="review-name">Jamie L.</div><div class="review-role">New grad RVT · Small animal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-eyebrow" style="text-align:left">FAQ</div>
+    <h2 class="section-h2" style="text-align:left;font-size:32px">Common questions</h2>
+    <div style="margin-top:32px">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          How do I use the file after downloading?
+          <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">You'll receive an HTML file. Open it in any web browser (Chrome, Safari, Firefox, Edge) — no software installation needed. Fill in your information using the guided form, choose your template and color, then print or save as PDF directly from your browser using File → Print → Save as PDF.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Is it really ATS-friendly?
+          <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Yes. When you print to PDF, the output is clean text-based content that ATS systems can parse. The skills and certifications use standard terminology that matches what hiring systems are programmed to look for. Avoid using decorative fonts when saving to PDF for best results.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Can I reuse it when I apply to different jobs?
+          <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Absolutely. The builder runs locally in your browser. Open the file anytime, adjust your skills selection or summary for a specific role, and export a new PDF. It's yours forever with no subscription.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Do I need to be tech-savvy?
+          <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Not at all. If you can fill out a form online, you can use this. The step-by-step guided flow walks you through every section. Most people have a finished resume in under 20 minutes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          What if I'm a new graduate with limited experience?
+          <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">The template is designed for all experience levels. New grads can highlight clinical rotations, externships, and coursework. The skills checklist helps surface competencies gained during training that experienced applicants often overlook.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Ready to get more interviews?</h2>
+  <p>Join hundreds of vet techs who've landed jobs with a resume that actually gets noticed.</p>
+  <button class="cta-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+    Get it now on Etsy — $9
+  </button>
+</section>
+
+<footer>
+  <p>© 2026 VetTech Resume Pro · Digital download · Instant delivery via Etsy</p>
+  <div class="footer-links">
+    <a href="#">Refund policy</a>
+    <a href="#">Contact seller</a>
+    <a href="#">Etsy shop</a>
+  </div>
+</footer>
+
+</body>
+</html>
